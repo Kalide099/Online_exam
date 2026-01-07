@@ -20,10 +20,10 @@
 
 <h2>Answer Review</h2>
 
-{% for i, result in enumerate(results) %}
+{% for result in results %}
 <div class="question-card">
     <div class="question-text">
-        Question {{ i + 1 }}: {{ result.question }}
+        Question {{ loop.index }}: {{ result.question }}
     </div>
     
     <div class="answer-review">
