@@ -9,7 +9,8 @@ import os
 from datetime import datetime
 
 app = Flask(__name__)
-app.secret_key = 'online-exam-secret-key-change-in-production'
+# Secret key should be set via environment variable in production
+app.secret_key = os.environ.get('SECRET_KEY', 'online-exam-secret-key-change-in-production')
 
 # Path to questions database
 QUESTIONS_FILE = os.path.join('data', 'questions.json')
@@ -151,4 +152,7 @@ if __name__ == '__main__':
     os.makedirs('data', exist_ok=True)
     
     # Run the application
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    # Note: For production, use a production WSGI server (e.g., gunicorn, uwsgi)
+    # and disable debug mode
+    debug_mode = os.environ.get('FLASK_DEBUG', 'True') == 'True'
+    app.run(debug=debug_mode, host='0.0.0.0', port=5000)

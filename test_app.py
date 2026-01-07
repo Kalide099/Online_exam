@@ -12,6 +12,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from app import load_questions, calculate_score
 
+# Constants for test validation
+FLOAT_TOLERANCE = 0.01  # Tolerance for floating-point comparisons
+
 def test_load_questions():
     """Test loading questions from JSON"""
     print("Testing load_questions()...")
@@ -60,7 +63,7 @@ def test_calculate_score():
     answers = {"0": "B", "1": "A", "2": "A"}
     score, total, percentage, results = calculate_score(answers, questions)
     assert score == 2, f"Expected score 2, got {score}"
-    assert percentage == 66.67 or abs(percentage - 66.67) < 0.1, f"Expected ~66.67%, got {percentage}%"
+    assert percentage == 66.67 or abs(percentage - 66.67) < FLOAT_TOLERANCE, f"Expected ~66.67%, got {percentage}%"
     print(f"✓ Partial correct: {score}/{total} = {percentage:.2f}%")
     
     # Test all wrong
