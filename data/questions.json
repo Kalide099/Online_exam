@@ -1,0 +1,52 @@
+[
+    {
+        "question": "What is the capital of France?",
+        "options": ["London", "Berlin", "Paris", "Madrid"],
+        "correct_answer": "Paris"
+    },
+    {
+        "question": "Which programming language is known for its use in web development and is executed in browsers?",
+        "options": ["Python", "JavaScript", "C++", "Java"],
+        "correct_answer": "JavaScript"
+    },
+    {
+        "question": "What does HTML stand for?",
+        "options": ["Hyper Text Markup Language", "High Tech Modern Language", "Home Tool Markup Language", "Hyperlinks and Text Markup Language"],
+        "correct_answer": "Hyper Text Markup Language"
+    },
+    {
+        "question": "In which year did World War II end?",
+        "options": ["1943", "1944", "1945", "1946"],
+        "correct_answer": "1945"
+    },
+    {
+        "question": "What is the largest planet in our solar system?",
+        "options": ["Earth", "Mars", "Jupiter", "Saturn"],
+        "correct_answer": "Jupiter"
+    },
+    {
+        "question": "Which of the following is a Python web framework?",
+        "options": ["React", "Angular", "Django", "Vue"],
+        "correct_answer": "Django"
+    },
+    {
+        "question": "What is 15 + 27?",
+        "options": ["40", "41", "42", "43"],
+        "correct_answer": "42"
+    },
+    {
+        "question": "Who wrote 'Romeo and Juliet'?",
+        "options": ["Charles Dickens", "William Shakespeare", "Mark Twain", "Jane Austen"],
+        "correct_answer": "William Shakespeare"
+    },
+    {
+        "question": "What does CSS stand for?",
+        "options": ["Creative Style Sheets", "Cascading Style Sheets", "Computer Style Sheets", "Colorful Style Sheets"],
+        "correct_answer": "Cascading Style Sheets"
+    },
+    {
+        "question": "Which data structure uses LIFO (Last In First Out)?",
+        "options": ["Queue", "Stack", "Array", "Linked List"],
+        "correct_answer": "Stack"
+    }
+]

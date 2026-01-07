@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Online Exam System - Welcome{% endblock %}
+
+{% block content %}
+<h1>📚 Online Exam System</h1>
+
+<div class="info-box">
+    <h3>Welcome to the Online Exam Platform</h3>
+    <p>Please enter your name to begin the examination. Make sure you have a stable internet connection throughout the exam.</p>
+</div>
+
+<form method="POST" action="{{ url_for('start_exam') }}">
+    <div class="form-group">
+        <label for="student_name">Enter Your Name:</label>
+        <input type="text" id="student_name" name="student_name" required placeholder="e.g., John Doe">
+    </div>
+    
+    <div class="form-group center">
+        <button type="submit">Start Exam</button>
+    </div>
+</form>
+
+<div class="info-box" style="margin-top: 30px;">
+    <h3>📋 Exam Instructions:</h3>
+    <ul style="margin-left: 20px; margin-top: 10px;">
+        <li>Read each question carefully before answering</li>
+        <li>Select only one answer per question</li>
+        <li>You can review and change your answers before submitting</li>
+        <li>Click "Submit Exam" when you are finished</li>
+        <li>Results will be displayed immediately after submission</li>
+    </ul>
+</div>
+{% endblock %}

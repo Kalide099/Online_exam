@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Exam Results{% endblock %}
+
+{% block content %}
+<h1>📊 Examination Results</h1>
+
+<div class="score-display">
+    <p style="font-size: 1.2em;">{{ student_name }}</p>
+    <h2>{{ score }} / {{ total }}</h2>
+    <p style="font-size: 1.5em;">{{ "%.2f"|format(percentage) }}%</p>
+    {% if percentage >= 70 %}
+    <p style="font-size: 1.3em; margin-top: 10px;">🎉 Congratulations! You Passed!</p>
+    {% elif percentage >= 50 %}
+    <p style="font-size: 1.3em; margin-top: 10px;">✓ Good effort! Keep practicing!</p>
+    {% else %}
+    <p style="font-size: 1.3em; margin-top: 10px;">📚 Keep studying! You can do better!</p>
+    {% endif %}
+</div>
+
+<h2>Answer Review</h2>
+
+{% for result in results %}
+<div class="question-card">
+    <div class="question-text">
+        Question {{ loop.index }}: {{ result.question }}
+    </div>
+    
+    <div class="answer-review">
+        <p>
+            <strong>Your Answer:</strong> 
+            <span class="{% if result.is_correct %}correct{% else %}incorrect{% endif %}">
+                {{ result.user_answer if result.user_answer else "Not answered" }}
+                {% if result.is_correct %}✓{% else %}✗{% endif %}
+            </span>
+        </p>
+        
+        {% if not result.is_correct %}
+        <p>
+            <strong>Correct Answer:</strong> 
+            <span class="correct">{{ result.correct_answer }}</span>
+        </p>
+        {% endif %}
+        
+        <details style="margin-top: 10px;">
+            <summary style="cursor: pointer; color: #667eea;">Show all options</summary>
+            <ul style="margin-top: 10px; margin-left: 20px;">
+                {% for option in result.options %}
+                <li {% if option == result.correct_answer %}class="correct"{% endif %}>
+                    {{ option }}
+                    {% if option == result.correct_answer %}✓{% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </details>
+    </div>
+</div>
+{% endfor %}
+
+<div class="center" style="margin-top: 30px;">
+    <a href="{{ url_for('reset') }}" class="btn">Take Another Exam</a>
+</div>
+{% endblock %}
